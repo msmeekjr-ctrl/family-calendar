@@ -1,0 +1,26 @@
+plugins {
+    id 'com.android.application' version '8.2.0'
+}
+
+android {
+    namespace 'com.family.calendar'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.family.calendar"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    // No external deps needed! Keeping it lightweight.
+}

@@ -1,0 +1,10 @@
+[project]
+name = "family-calendar"
+version = "0.1.0"
+description = "TV-friendly live week view for Google Calendar via secret iCal (.ics) feeds"
+requires-python = ">=3.11"
+dependencies = [
+    "icalendar>=6.0",
+    "recurring-ical-events>=3.3",
+    "tzdata>=2024.1",
+]
