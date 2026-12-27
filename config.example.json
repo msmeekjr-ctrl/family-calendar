@@ -1,0 +1,19 @@
+{
+  "title": "Family Calendar",
+  "timezone": "America/Chicago",
+  "week_starts_on": "sunday",
+  "refresh_seconds": 120,
+  "cache_seconds": 60,
+  "calendars": [
+    {
+      "name": "Family",
+      "color": "#4f9cf9",
+      "url": "REPLACE_WITH_YOUR_SECRET_URL"
+    },
+    {
+      "name": "Kids",
+      "color": "#34d399",
+      "url": "REPLACE_WITH_YOUR_SECRET_URL"
+    }
+  ]
+}

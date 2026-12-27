@@ -1,0 +1,24 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Deploy with: Render Dashboard -> New -> Blueprint -> pick this repo.
+# Render prompts for the two sync:false secrets below on first creation;
+# they are stored only in Render, never in this repo.
+services:
+  - type: web
+    name: family-calendar
+    runtime: python
+    plan: free
+    region: ohio
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      # JSON config with the secret Google Calendar iCal URLs.
+      # See config.example.json for the shape.
+      - key: CALENDAR_CONFIG_JSON
+        sync: false
+      # Passphrase required to view the calendar. Use a long one you
+      # can type once on the TV; the app remembers it after that.
+      - key: ACCESS_KEY
+        sync: false

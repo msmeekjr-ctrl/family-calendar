@@ -33,15 +33,44 @@ While `server.py` is running on your Mac (same Wi-Fi):
 - **TV Browser (standalone):** Install a TV browser from the Google TV Play Store (like *TV Bro* or *BrowseHere*) and open `http://<your-mac-ip>:8080`.
 - **Cast from Chrome:** Open `http://localhost:8080` in Chrome → menu → **Cast…** → pick your TV.
 
-### Put it online later
+## 4. Put it online for free (Render)
 
-Deploy the folder to any Python host (Render, Railway, Fly.io, etc.) with start command:
+So the TV doesn't depend on a home computer staying on, deploy to
+[Render](https://render.com)'s free tier using the included `render.yaml`
+Blueprint:
 
-```bash
-uv run python server.py
-```
+1. Create a free Render account (sign in with GitHub).
+2. **New → Blueprint**, and pick this repository.
+3. Render prompts for two secrets, which are stored only in Render:
+   - `CALENDAR_CONFIG_JSON` — the JSON contents of your config (same shape
+     as `config.example.json`, with your real secret iCal URLs).
+   - `ACCESS_KEY` — a long passphrase of your choosing. **Required online:**
+     without it anyone who finds the URL could see your calendar. Browsers
+     get a login form; the TV app sends the key automatically.
+4. Apply, wait for the deploy, and open your
+   `https://family-calendar.onrender.com` URL (Render may add a suffix if
+   the name is taken). Enter your access key once; a cookie keeps you
+   signed in for a year.
 
-Instead of uploading `config.json`, set the `CALENDAR_CONFIG_JSON` environment variable to the JSON contents of your config (and `PORT` is read automatically).
+Free-tier notes: the service spins down after 15 minutes without traffic
+and takes about a minute to wake. The dashboard refreshes every 2 minutes,
+so it stays awake while a TV/browser is showing it. Pushes to `main`
+redeploy automatically.
+
+To run with an access key locally too:
+`ACCESS_KEY=your-passphrase uv run python server.py`
+
+## 5. Android TV / phone app (APK)
+
+The `android-tv/` app is a fullscreen wrapper around the dashboard. Every
+push to `main` builds a debug APK via GitHub Actions
+(**Actions → Build Android TV APK → `family-calendar-tv-apk` artifact**),
+which you can sideload onto a Google TV or Android phone.
+
+On first launch it asks for the server address (your Render URL, or
+`http://<home-server-ip>:8080`) and the access key. Both are stored only
+on that device. Press **MENU** on the remote while the calendar is showing
+to change them. Remote: `←`/`→` change week, center/OK jumps to today.
 
 ## Controls
 
